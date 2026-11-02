@@ -1,0 +1,204 @@
+:root {
+  --fond: #c2d8c2;
+  --texte: #2c3e50;
+  --films: #e74c3c;
+  --livres: #8e6bbf;
+  --visites: #27ae60;
+  --jeux: #f39c12;
+  --ombre: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  padding: 30px 20px 10px;
+}
+
+.titre-site {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  opacity: 0.6;
+}
+
+/* ---------- ACCUEIL : les rubriques ---------- */
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+  opacity: 0.75;
+}
+
+.rubriques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.rubrique {
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+  padding: 30px 20px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--texte);
+  border-top: 6px solid var(--texte);
+  transition: transform 0.2s;
+}
+
+.rubrique:hover {
+  transform: translateY(-4px);
+}
+
+.rubrique .emoji {
+  font-size: 2.5rem;
+  display: block;
+}
+
+.rubrique h2 {
+  font-size: 1.2rem;
+  margin-top: 8px;
+}
+
+.rubrique .compteur {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.rubrique.films   { border-top-color: var(--films); }
+.rubrique.livres  { border-top-color: var(--livres); }
+.rubrique.visites { border-top-color: var(--visites); }
+.rubrique.jeux    { border-top-color: var(--jeux); }
+
+/* ---------- LISTE d'une rubrique ---------- */
+.retour {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--texte);
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.retour:hover {
+  opacity: 1;
+}
+
+.titre-rubrique {
+  margin-bottom: 20px;
+}
+
+.liste {
+  list-style: none;
+}
+
+.liste a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+  text-decoration: none;
+  color: var(--texte);
+  transition: transform 0.2s;
+}
+
+.liste a:hover {
+  transform: translateX(4px);
+}
+
+.liste .gauche small {
+  display: block;
+  opacity: 0.6;
+}
+
+.etoiles {
+  color: #380ff1;
+  white-space: nowrap;
+}
+
+/* ---------- DÉTAIL d'un contenu ---------- */
+.detail {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+  border-top: 6px solid var(--texte);
+}
+
+.detail.films   { border-top-color: var(--films); }
+.detail.livres  { border-top-color: var(--livres); }
+.detail.visites { border-top-color: var(--visites); }
+.detail.jeux    { border-top-color: var(--jeux); }
+
+.detail h2 {
+  margin-bottom: 5px;
+}
+
+.detail .etoiles {
+  font-size: 1.3rem;
+  margin: 8px 0 15px;
+}
+
+.detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 20px 0;
+}
+
+.detail dt {
+  font-weight: bold;
+}
+
+.detail h3 {
+  margin-top: 20px;
+}
+
+.vide {
+  text-align: center;
+  opacity: 0.6;
+  padding: 30px 0;
+}
+
+@media (max-width: 480px) {
+  .detail dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .detail dd {
+    margin-bottom: 8px;
+  }
+}
