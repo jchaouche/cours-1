@@ -1,17 +1,31 @@
+<!-- indique au navigateur que c'est une page en HTML5 -->
 <!DOCTYPE html>
+<!-- lang="fr" : la page est en français -->
 <html lang="fr">
+   <!-- le head contient les infos sur la page, elles ne s'affichent pas dedans -->
 <head>
   <meta charset="UTF-8">
+      <!-- adapte la page à la largeur de l'écran (indispensable pour le téléphone) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- le titre affiché dans l'onglet du navigateur -->
   <title>Mon carnet culturel</title>
+
+  <!-- police google : Playfair pour les titres, Inter pour le texte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <a href="#" class="titre-site">Mon carnet culturel</a>
+    <!-- menu rempli par script.js -->
+    <nav id="menu"></nav>
   </header>
 
-  <!-- Le contenu de cette zone change selon l'écran affiché -->
+  <!-- le contenu des pages est injecté ici par script.js -->
   <main id="app"></main>
 
   <footer>

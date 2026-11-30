@@ -1,13 +1,26 @@
+/* Choix couleurs et réglages , à changer ici pour tout le site */
 :root {
-  --fond: #c2d8c2;
-  --texte: #2c3e50;
-  --films: #e74c3c;
-  --livres: #8e6bbf;
-  --visites: #27ae60;
-  --jeux: #f39c12;
-  --ombre: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --fond: #be96b8;   /* couleur de fond de la page */
+  --texte: #2b2b2b; /* couleur du texte */
+  --carte: #ffffff; /* fond des cartes et des fiches */
+  --bordure: #e8e2d9;   /* couleur des petits bordures */
+  --ombre: 0 2px 20px rgba(0, 0, 0, 0.06);
+  --ombre-survol: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --etoile: #0c0a06;  /* couleur des étoiles de notes */
+  --rayon: 20px;  /* arrondi des angles des grosses cartes */
+  /* dégradé multicolore du bloc de l'accueil, qui reprend les couleurs des rubriques */
+  --degrade-accueil: linear-gradient(135deg, #fbeae6 0%, #efeaf7 35%, #e5f2ec 70%, #fbf1dc 100%);
 }
 
+/* une couleur + une teinte de fond par rubrique */
+.films   { --couleur: #9e2b14; --teinte: #fbeae6; }
+.livres  { --couleur: #c59cd1; --teinte: #efeaf7; }
+.visites { --couleur: #79978a; --teinte: #e5f2ec; }
+.jeux    { --couleur: #6f60a3c9; --teinte: #fbf1dc; }
+
+/* bases, reglages generaux du site*/
+/* supprime les marges par défaut des navigateurs,
+   et fait en sorte que le padding ne grossisse pas les éléments */
 * {
   margin: 0;
   padding: 0;
@@ -15,105 +28,251 @@
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-  background-color: var(--fond);
+  font-family: "Inter", sans-serif; /* police du texte */
   color: var(--texte);
-  line-height: 1.6;
+  line-height: 1.7;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--fond);
+  /* deux taches de couleur très douces en fond */
+  background-image:
+    radial-gradient(circle at 5% 10%, rgba(200, 85, 61, 0.08), transparent 35%),
+    radial-gradient(circle at 95% 40%, rgba(123, 108, 168, 0.09), transparent 35%);
+  background-attachment: fixed;
+}
+/* police des titres */
+h1, h2, h3, .titre-site {
+  font-family: "Playfair Display", serif;
 }
 
+/* en-tête et menu */
 header {
   text-align: center;
-  padding: 30px 20px 10px;
+  padding: 36px 20px 0;
 }
 
 .titre-site {
-  font-size: 1.6rem;
-  font-weight: bold;
+  font-size: 1.7rem;
+  font-weight: 700;
   color: var(--texte);
   text-decoration: none;
+}
+
+#menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* chaque lien du menu a la forme d'une pilule */
+#menu a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: var(--carte);
+  color: var(--texte);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: transform 0.2s, background-color 0.2s;
+}
+ /* le bouton monte un peu au survol */
+#menu a:hover {
+  transform: translateY(-2px);
+}
+/* le lien de la page en cours est mis en avant */
+#menu a.actif {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: var(--fond);
 }
 
 main {
   flex: 1;
   width: 100%;
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 30px 24px 50px;
 }
 
 footer {
   text-align: center;
-  padding: 30px 20px;
+  padding: 26px 20px;
+  font-size: 0.9rem;
   opacity: 0.6;
+  border-top: 1px solid var(--bordure);
 }
 
-/* ---------- ACCUEIL : les rubriques ---------- */
-.intro {
+/* petit fondu quand on change de page */
+#app > * {
+  animation: apparition 0.45s ease;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* accueil : grand bloc du haut */
+.accueil-haut {
   text-align: center;
-  margin-bottom: 30px;
+  padding: 56px 24px 44px;
+  margin-bottom: 28px;
+  border-radius: 28px;
+  background: var(--degrade-accueil);
+}
+
+/* petit texte en majuscules au-dessus du titre */
+.sur-titre {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.65;
+  margin-bottom: 14px;
+}
+/* clamp(min, idéal, max) : la taille du titre s'adapte à l'écran */
+.accueil-haut h1 {
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.accroche {
+  max-width: 440px;
+  margin: 0 auto 30px;
   opacity: 0.75;
 }
+/* les 3 chiffres (contenus, rubriques, note moyenne) côte à côte */
+.chiffres {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px 44px;
+}
 
+.chiffres div {
+  display: flex;
+  flex-direction: column;
+}
+/* le chiffre au-dessus de son libellé */
+.chiffres strong {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.chiffres span {
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+/* accueil : cartes des rubriques */
+/* grille responsive : autant de colonnes que possible, chacune d'au moins 240px.
+   Sur téléphone, on passe automatiquement à une seule colonne. */
 .rubriques {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
 }
 
 .rubrique {
-  background: white;
-  border-radius: 12px;
-  box-shadow: var(--ombre);
-  padding: 30px 20px;
-  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 28px;
   text-decoration: none;
   color: var(--texte);
-  border-top: 6px solid var(--texte);
-  transition: transform 0.2s;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .rubrique:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-survol);
+  border-color: var(--couleur);
 }
 
-.rubrique .emoji {
-  font-size: 2.5rem;
-  display: block;
+/* le rond coloré qui contient l'emoji */
+.pastille {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--teinte);
+  font-size: 2rem;
+  margin-bottom: 16px;
 }
 
 .rubrique h2 {
-  font-size: 1.2rem;
-  margin-top: 8px;
+  font-size: 1.4rem;
 }
 
 .rubrique .compteur {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   opacity: 0.6;
 }
 
-.rubrique.films   { border-top-color: var(--films); }
-.rubrique.livres  { border-top-color: var(--livres); }
-.rubrique.visites { border-top-color: var(--visites); }
-.rubrique.jeux    { border-top-color: var(--jeux); }
+/* la flèche est placée en bas à droite de la carte */
+.rubrique .fleche {
+  position: absolute;
+  right: 26px;
+  bottom: 24px;
+  font-size: 1.4rem;
+  color: var(--couleur);
+  transition: transform 0.3s;
+}
+/* la flèche glisse vers la droite quand on survole la carte */
+.rubrique:hover .fleche {
+  transform: translateX(6px);
+}
 
-/* ---------- LISTE d'une rubrique ---------- */
+/* page d'une rubrique */
+/* lien "← Retour" */
 .retour {
   display: inline-block;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
   color: var(--texte);
   text-decoration: none;
-  opacity: 0.7;
+  opacity: 0.65;
+  transition: opacity 0.2s;
 }
 
 .retour:hover {
   opacity: 1;
 }
 
-.titre-rubrique {
-  margin-bottom: 20px;
+/* bandeau coloré au dessus de la page de la rubrique */
+.bandeau {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--teinte);
+  border-radius: var(--rayon);
+  padding: 28px 30px;
+  margin-bottom: 26px;
+}
+
+.bandeau .grand-emoji {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.bandeau h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.bandeau p {
+  opacity: 0.7;
+  font-size: 0.95rem;
 }
 
 .liste {
@@ -124,67 +283,36 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  background: white;
-  padding: 14px 18px;
-  margin-bottom: 10px;
-  border-radius: 10px;
-  box-shadow: var(--ombre);
+  gap: 12px;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-left: 5px solid var(--couleur);
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-bottom: 12px;
   text-decoration: none;
   color: var(--texte);
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .liste a:hover {
-  transform: translateX(4px);
+  transform: translateX(6px);
+  box-shadow: var(--ombre);
+}
+
+.liste .gauche {
+  font-weight: 500;
 }
 
 .liste .gauche small {
   display: block;
-  opacity: 0.6;
+  font-weight: 400;
+  opacity: 0.55;
 }
 
 .etoiles {
-  color: #380ff1;
+  color: var(--etoile);
   white-space: nowrap;
-}
-
-/* ---------- DÉTAIL d'un contenu ---------- */
-.detail {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: var(--ombre);
-  border-top: 6px solid var(--texte);
-}
-
-.detail.films   { border-top-color: var(--films); }
-.detail.livres  { border-top-color: var(--livres); }
-.detail.visites { border-top-color: var(--visites); }
-.detail.jeux    { border-top-color: var(--jeux); }
-
-.detail h2 {
-  margin-bottom: 5px;
-}
-
-.detail .etoiles {
-  font-size: 1.3rem;
-  margin: 8px 0 15px;
-}
-
-.detail dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 6px 20px;
-  margin: 20px 0;
-}
-
-.detail dt {
-  font-weight: bold;
-}
-
-.detail h3 {
-  margin-top: 20px;
 }
 
 .vide {
@@ -193,12 +321,151 @@ footer {
   padding: 30px 0;
 }
 
-@media (max-width: 480px) {
+/* la fiche d'un contenu */
+/* garde les angles arrondis même avec l'en-tête coloré */
+.detail {
+  overflow: hidden;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.detail-haut {
+  position: relative;
+  padding: 38px 32px;
+  color: white;
+  background: linear-gradient(135deg, var(--couleur), color-mix(in srgb, var(--couleur) 65%, black));
+}
+
+/* les gros emoji à droite */
+.detail-haut .grand-emoji {
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  font-size: 5.5rem;
+  opacity: 0.22;
+  line-height: 1;
+}
+/* le nom de la rubrique au-dessus du titre */
+.etiquette {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.detail-haut h1 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.25;
+  margin-bottom: 10px;
+  padding-right: 70px;
+}
+
+.detail-haut .etoiles {
+  color: #ffe08a;
+  font-size: 1.3rem;
+}
+
+.detail-corps {
+  padding: 30px 32px 34px;
+}
+
+.detail .date {
+  opacity: 0.6;
+  font-size: 0.92rem;
+}
+
+
+/* les infos complémentaires (le réalisateur, année...) en deux colonnes :
+   le nom à gauche, la valeur à droite */
+.detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 22px 0 28px;
+  padding: 20px 22px;
+  background: var(--teinte);
+  border-radius: 14px;
+}
+
+.detail dt {
+  font-weight: 500;
+}
+
+.detail h3 {
+  margin-bottom: 10px;
+}
+
+.detail blockquote {
+  border-left: 4px solid var(--couleur);
+  padding-left: 18px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* mode sombre, selon le réglage du téléphone ou de l'ordi */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #1c1b1a;
+    --texte: #ece8e1;
+    --carte: #2a2826;
+    --bordure: #3a3734;
+    --ombre: 0 2px 20px rgba(0, 0, 0, 0.3);
+    --ombre-survol: 0 12px 30px rgba(0, 0, 0, 0.5);
+    --degrade-accueil: linear-gradient(135deg, #3a2420 0%, #2d2840 35%, #20342c 70%, #3b3118 100%);
+  }
+
+  .films   { --teinte: #3a2420; }
+  .livres  { --teinte: #2d2840; }
+  .visites { --teinte: #20342c; }
+  .jeux    { --teinte: #3b3118; }
+
+  body {
+    background-image: none;
+  }
+}
+
+/* téléphone */
+@media (max-width: 520px) {
+  main {
+    padding: 20px 16px 40px;
+  }
+
+  .accueil-haut {
+    padding: 40px 18px 34px;
+  }
+
+  .bandeau {
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .bandeau .grand-emoji {
+    font-size: 2.6rem;
+  }
+
+  .detail-haut,
+  .detail-corps {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
   .detail dl {
     grid-template-columns: 1fr;
     gap: 0;
   }
+
   .detail dd {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+  }
+}
+
+/* pas d'animation si l'appareil est réglé pour les éviter */
+@media (prefers-reduced-motion: reduce) {
+  #app > * {
+    animation: none;
   }
 }
